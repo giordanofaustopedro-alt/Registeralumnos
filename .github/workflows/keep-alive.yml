@@ -1,1 +1,17 @@
+name: Mantener Supabase Activo
 
+on:
+  schedule:
+    # Se ejecuta automáticamente cada 3 días a las 12:00 UTC
+    - cron: '0 12 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar tabla Estudiante en Supabase
+        run: |
+          curl -f -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/Estudiante?select=*&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY }}"
